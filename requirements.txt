@@ -1,12 +1,25 @@
-# not finished yet, but the main dependencies are here. 
-transformers==5.7.0
+# Requirements file for quick env resolution
+# Install torch and torchvision first with appropriate CUDA support, then let this file resolve the rest. For the experiment, the following was used:
+#   pip install torch==2.11.0 torchvision --index-url https://download.pytorch.org/whl/cu128
+
+# --- modeling / training ---
+transformers
 accelerate
-evaluate
+
+# --- explainability ---
+grad-cam
+captum
+
+# --- data / numerics ---
 numpy
 pandas
 scikit-learn
+
+# --- figures ---
 matplotlib
 seaborn
+
+# --- progress / telemetry ---
 tqdm
 psutil
 GPUtil

@@ -49,44 +49,26 @@ PRIMARY_METRIC = "f1"          # config selection key (macro-F1). HF logs it as 
 
 # Off-diagonal (cross) test target. "held_out" -> the foreign dataset's own test
 # holdout (clean column-comparability: every column is the same samples for both
-# rows). "full_foreign" -> the entire foreign set (more power for the cross gap).
-# Either is defensible and disclosed; recorded per-arm in grid.json.
+# rows). "full_foreign" -> the entire foreign set.
 OFF_DIAGONAL_TARGET = "held_out"
 
 # XAI explains ONE model per train dataset. We reject best-fold selection, so use
 # the MEDIAN-val fold (a representative, non-optimistic pick). It is explained on
 # both its own (in-distribution) holdout and the foreign (cross) holdout.
-XAI_N_CORRECT, XAI_N_INCORRECT, XAI_SEED = 3, 3, 42
+XAI_N_CORRECT, XAI_N_INCORRECT, XAI_SEED = 7, 7, 42
 
-# Compute knobs (tune for your 5090 / Blackwell; bf16 over fp16 on sm_120).
+# Compute knobs.
 BATCH_SIZE, LEARNING_RATE = 16, 5e-5
 USE_BF16 = True
 
 
 def build_augment():
-    """uint8 [3,H,W] -> uint8 [3,H,W], applied BEFORE the processor (which then
-    resizes + normalizes), so augmented and clean samples normalize identically.
+    """Augmentation policy for dermoscopic images: uint8 [3,H,W] -> uint8 [3,H,W],
+    applied before the image processor's resize and normalization.
 
-    Policy (a DISCLOSED config axis; every transform stays in-distribution for
-    dermoscopy -- an augmented sample must still be a plausible real image):
-
-      - D4 orientation: flips + 90-degree rotations. Dermoscopy has no canonical
-        orientation, so all 8 orientations are equally real. rot90/flip only
-        RELOCATE pixels -- no interpolation, no black-corner fill. Arbitrary-angle
-        rotation was rejected: its fill injects a synthetic vignette-like corner
-        artifact, which is exactly the kind of dataset-identifying cue this paper
-        indicts (and which the XAI figure is meant to expose).
-      - Mild photometric: brightness/contrast/saturation jitter models
-        dermatoscope, illumination, and polarization variation -- within-manifold.
-      - NO hue jitter: hue slides the diagnostic color axis (pigment-network brown,
-        blue-white veil, vascular red, BCC blue-grey) and would fabricate lesions
-        that cannot occur. Deliberately omitted.
-      - NO scale/crop jitter: border sharpness and asymmetry are diagnostic (the A
-        and B of ABCD); a crop risks clipping the lesion edge and deleting signal.
-        To enable, add a conservative:  v2.RandomResizedCrop(size, scale=(0.8, 1.0))
-
-    NOTE: num_augments is unused under on-the-fly augmentation (a fresh view per
-    epoch); it's carried in the receipt for record-keeping, not consumed.
+    Every transform is constrained to preserve diagnostic validity, so that each
+    augmented sample remains a plausible dermoscopic image rather than an
+    out-of-distribution artifact:
     """
     from torchvision.transforms import v2
 
