@@ -9,11 +9,14 @@ Phase 3  score the 2x2 once (per-arm distribution over fold checkpoints +
 
 Run from project root:  python run_experiment.py
 """
+import os
+os.environ["HF_HUB_OFFLINE"] = "1"
+
 import gc
 
 import numpy as np
 import torch
-from transformers import TrainingArguments, AutoImageProcessor, set_seed
+from transformers import TrainingArguments, set_seed
 
 from project_modules.config import (
     N_SPLITS, TEST_SIZE, RANDOM_STATE, PATH_BASE, MODEL_REPOSITORY, DEVICE,
@@ -41,8 +44,8 @@ DATASETS = ["HAM10000", "BCN20000"]
 
 # The lab notebook. Edit freely; each instance is a frozen, self-documenting run.
 CONFIGS = [
-    ExperimentConfig(name="no_aug", use_augmentation=False),
-    ExperimentConfig(name="aug",    use_augmentation=True, num_augments=5),
+    ExperimentConfig(name="no_aug", use_augmentation=False, num_train_epochs=100, early_stopping_patience=10),
+    ExperimentConfig(name="aug",    use_augmentation=True, num_augments=5, num_train_epochs=100, early_stopping_patience=10),
 ]
 
 PRIMARY_METRIC = "f1"          # config selection key (macro-F1). HF logs it as eval_f1.
@@ -55,9 +58,9 @@ OFF_DIAGONAL_TARGET = "held_out"
 # XAI explains ONE model per train dataset. We reject best-fold selection, so use
 # the MEDIAN-val fold (a representative, non-optimistic pick). It is explained on
 # both its own (in-distribution) holdout and the foreign (cross) holdout.
-XAI_N_CORRECT, XAI_N_INCORRECT, XAI_SEED = 7, 7, 42
+XAI_N_CORRECT, XAI_N_INCORRECT, XAI_SEED = 10, 10, 42
 
-# Compute knobs.
+# Compute knobs. 
 BATCH_SIZE, LEARNING_RATE = 16, 5e-5
 USE_BF16 = True
 
@@ -131,6 +134,7 @@ def main():
     # ---- Phase 0: split once per dataset, persist (shared by every config) ----
     holdouts, train_fulls, cv_by_dataset = {}, {}, {}
     for name in DATASETS:
+        logger.current_dataset = name
         ds = clean[name]
         train_full, test = create_test_split(ds)                     # Subsets of ds
         cv_splits = setup_cross_validation(train_full)               # (tr, va) over train_full
@@ -162,7 +166,7 @@ def main():
         eval_strategy="epoch", save_strategy="epoch",
         load_best_model_at_end=True,
         metric_for_best_model=PRIMARY_METRIC, greater_is_better=True,
-        num_train_epochs=1,                          # overridden per cfg inside train_config
+        num_train_epochs=1,                         # overridden per cfg inside train_config
         per_device_train_batch_size=BATCH_SIZE, per_device_eval_batch_size=BATCH_SIZE,
         learning_rate=LEARNING_RATE,
         save_total_limit=1, logging_steps=50, report_to="none",
@@ -181,6 +185,7 @@ def main():
     # ---- Phase 1: train every config on each dataset's folds ----
     records_by = {name: {} for name in DATASETS}
     for name in DATASETS:
+        logger.current_dataset = name
         base_training_args.output_dir = str(logger.model_base_dir(name))   # models/{name}
         for cfg in CONFIGS:
             aug = aug_views.get(name) if cfg.use_augmentation else None
@@ -251,7 +256,7 @@ def main():
     # sampling rule, two slices -> the attention-drift contrast. Both are test-only.
     # Cross always uses the foreign HOLDOUT (not full_foreign): XAI is illustrative,
     # and the seeded handful should come from the firewall-protected pool.
-    processor = AutoImageProcessor.from_pretrained(MODEL_REPOSITORY)
+    processor = clean[DATASETS[0]].processor
     for train_name in DATASETS:
         model = load_model(median_ck[train_name])
         explainer = Explainer(model, processor, device=DEVICE)        # built once, reused per slice

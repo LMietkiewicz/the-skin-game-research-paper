@@ -1,0 +1,295 @@
+{
+    "off_diagonal_target": "held_out",
+    "clean4_class_indices": [
+        1,
+        3,
+        4,
+        5
+    ],
+    "arms": [
+        {
+            "train": "HAM10000",
+            "test": "HAM10000",
+            "kind": "in_distribution",
+            "config": "aug",
+            "test_set": "HAM10000:test_holdout (in-distribution)",
+            "checkpoints": [
+                "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_1\\model",
+                "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_2\\model",
+                "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_3\\model",
+                "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_4\\model",
+                "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_5\\model"
+            ],
+            "scores": [
+                {
+                    "fold": 1,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_1\\model",
+                    "f1": 0.5306103243660887,
+                    "recall": 0.5121917698249666,
+                    "precision": 0.5557890089961104,
+                    "specificity": 0.9297670850562544,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.5811922560591148,
+                    "recall_clean4": 0.5547933365556317
+                },
+                {
+                    "fold": 2,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_2\\model",
+                    "f1": 0.5625351114542506,
+                    "recall": 0.5526080659789676,
+                    "precision": 0.5763551363825614,
+                    "specificity": 0.9365867820261782,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.6171573147172462,
+                    "recall_clean4": 0.6063268716957242
+                },
+                {
+                    "fold": 3,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_3\\model",
+                    "f1": 0.49121605799591556,
+                    "recall": 0.4824509548382499,
+                    "precision": 0.5430737114170684,
+                    "specificity": 0.9309646100402519,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.5217599844297709,
+                    "recall_clean4": 0.47836393225737484
+                },
+                {
+                    "fold": 4,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_4\\model",
+                    "f1": 0.5731834337185308,
+                    "recall": 0.5649502118764413,
+                    "precision": 0.6000097061530869,
+                    "specificity": 0.9294126410560642,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.6194505563206175,
+                    "recall_clean4": 0.6491298632692075
+                },
+                {
+                    "fold": 5,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_5\\model",
+                    "f1": 0.5123490391046351,
+                    "recall": 0.5193793949429195,
+                    "precision": 0.5340305100342453,
+                    "specificity": 0.9326701686952436,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.5690554735505698,
+                    "recall_clean4": 0.6175634105961976
+                }
+            ]
+        },
+        {
+            "train": "HAM10000",
+            "test": "BCN20000",
+            "kind": "cross",
+            "config": "aug",
+            "test_set": "BCN20000:test_holdout (cross, held-out foreign)",
+            "checkpoints": [
+                "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_1\\model",
+                "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_2\\model",
+                "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_3\\model",
+                "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_4\\model",
+                "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_5\\model"
+            ],
+            "scores": [
+                {
+                    "fold": 1,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_1\\model",
+                    "f1": 0.22067358462403872,
+                    "recall": 0.24754062528146167,
+                    "precision": 0.30839967576294813,
+                    "specificity": 0.861837892717531,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.27004142229138184,
+                    "recall_clean4": 0.3015269781707868
+                },
+                {
+                    "fold": 2,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_2\\model",
+                    "f1": 0.2573935823865437,
+                    "recall": 0.26942736989761795,
+                    "precision": 0.3967934415844967,
+                    "specificity": 0.8677762743263376,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.3275905000660285,
+                    "recall_clean4": 0.36041510042204106
+                },
+                {
+                    "fold": 3,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_3\\model",
+                    "f1": 0.24108428261970086,
+                    "recall": 0.25418187154783145,
+                    "precision": 0.40168446772966404,
+                    "specificity": 0.8605456991124113,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.28416110709415576,
+                    "recall_clean4": 0.3196273500858786
+                },
+                {
+                    "fold": 4,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_4\\model",
+                    "f1": 0.2226105536395615,
+                    "recall": 0.24149044388589033,
+                    "precision": 0.3902571263533831,
+                    "specificity": 0.8581137415504011,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.26743953470891235,
+                    "recall_clean4": 0.31044519527541736
+                },
+                {
+                    "fold": 5,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\HAM10000\\aug\\fold_5\\model",
+                    "f1": 0.19674059153335763,
+                    "recall": 0.22418460394313833,
+                    "precision": 0.284936101991944,
+                    "specificity": 0.853450627743601,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.24707374082473038,
+                    "recall_clean4": 0.2904349408362819
+                }
+            ]
+        },
+        {
+            "train": "BCN20000",
+            "test": "HAM10000",
+            "kind": "cross",
+            "config": "aug",
+            "test_set": "HAM10000:test_holdout (cross, held-out foreign)",
+            "checkpoints": [
+                "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_1\\model",
+                "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_2\\model",
+                "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_3\\model",
+                "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_4\\model",
+                "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_5\\model"
+            ],
+            "scores": [
+                {
+                    "fold": 1,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_1\\model",
+                    "f1": 0.27598753989660635,
+                    "recall": 0.324098083524313,
+                    "precision": 0.3083577839129495,
+                    "specificity": 0.8824326692598446,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.3348852646471694,
+                    "recall_clean4": 0.4225107616501059
+                },
+                {
+                    "fold": 2,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_2\\model",
+                    "f1": 0.2914562572540849,
+                    "recall": 0.34103909416409417,
+                    "precision": 0.3292266262691508,
+                    "specificity": 0.8833201410403411,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.3596997233044402,
+                    "recall_clean4": 0.4537461412461412
+                },
+                {
+                    "fold": 3,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_3\\model",
+                    "f1": 0.31754986873923313,
+                    "recall": 0.37641233317462824,
+                    "precision": 0.359803605165858,
+                    "specificity": 0.9018388114010326,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.36597997552264283,
+                    "recall_clean4": 0.4833684997619424
+                },
+                {
+                    "fold": 4,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_4\\model",
+                    "f1": 0.23133123937328914,
+                    "recall": 0.3011125966043999,
+                    "precision": 0.2957387017169626,
+                    "specificity": 0.8718829193327698,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.32280331067283696,
+                    "recall_clean4": 0.4380325312702362
+                },
+                {
+                    "fold": 5,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_5\\model",
+                    "f1": 0.32153142677024166,
+                    "recall": 0.34435736320982224,
+                    "precision": 0.3168858583232166,
+                    "specificity": 0.8953730603619175,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.4100749179331402,
+                    "recall_clean4": 0.4574451357238243
+                }
+            ]
+        },
+        {
+            "train": "BCN20000",
+            "test": "BCN20000",
+            "kind": "in_distribution",
+            "config": "aug",
+            "test_set": "BCN20000:test_holdout (in-distribution)",
+            "checkpoints": [
+                "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_1\\model",
+                "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_2\\model",
+                "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_3\\model",
+                "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_4\\model",
+                "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_5\\model"
+            ],
+            "scores": [
+                {
+                    "fold": 1,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_1\\model",
+                    "f1": 0.41890075428201645,
+                    "recall": 0.4225286755368513,
+                    "precision": 0.41927328901750643,
+                    "specificity": 0.9119101576182795,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.4887484218912791,
+                    "recall_clean4": 0.4866340905470644
+                },
+                {
+                    "fold": 2,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_2\\model",
+                    "f1": 0.4698492479271396,
+                    "recall": 0.46239757308997714,
+                    "precision": 0.48182141619005625,
+                    "specificity": 0.9177299057784966,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.522880707596522,
+                    "recall_clean4": 0.5310630657610386
+                },
+                {
+                    "fold": 3,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_3\\model",
+                    "f1": 0.4432739578782164,
+                    "recall": 0.4512764543625743,
+                    "precision": 0.442724302542382,
+                    "specificity": 0.9195050023225854,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.5148835129981433,
+                    "recall_clean4": 0.5142038203423226
+                },
+                {
+                    "fold": 4,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_4\\model",
+                    "f1": 0.42355953926354806,
+                    "recall": 0.4237169079554788,
+                    "precision": 0.4494779146083092,
+                    "specificity": 0.9130552845906972,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.48540799021400344,
+                    "recall_clean4": 0.5153326865854823
+                },
+                {
+                    "fold": 5,
+                    "checkpoint": "results\\run_20260716_174402_602624\\models\\BCN20000\\aug\\fold_5\\model",
+                    "f1": 0.40527472856455754,
+                    "recall": 0.40700172481125535,
+                    "precision": 0.42238376827752006,
+                    "specificity": 0.9119009031661838,
+                    "n_classes_averaged": 6,
+                    "f1_clean4": 0.4903056486581137,
+                    "recall_clean4": 0.4864570116027959
+                }
+            ]
+        }
+    ]
+}

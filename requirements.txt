@@ -23,3 +23,6 @@ seaborn
 tqdm
 psutil
 GPUtil
+
+# NOTE: 
+# If you intend to re-run the attatched notebook, you will also need to install the ipykernel package.

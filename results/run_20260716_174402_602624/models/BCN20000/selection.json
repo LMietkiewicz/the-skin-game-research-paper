@@ -1,0 +1,8 @@
+{
+    "selected": "aug",
+    "metric": "f1",
+    "per_config_mean_val": {
+        "no_aug": 0.4355288828760287,
+        "aug": 0.4699058034071289
+    }
+}

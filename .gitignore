@@ -1,3 +1,6 @@
-datasets/*
-!datasets/*.txt
-.vscode/*
+data/*
+!data/*.txt
+__pycache__/
+.vscode/
+*.safetensors
+*.pt

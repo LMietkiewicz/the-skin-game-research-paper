@@ -1,0 +1,247 @@
+{
+    "evaluation_protocol": {
+        "N_SPLITS": 5,
+        "TEST_SIZE": 0.1,
+        "RANDOM_STATE": 42,
+        "datasets": [
+            "HAM10000",
+            "BCN20000"
+        ],
+        "num_classes": 6,
+        "class_to_idx": {
+            "akiec": 0,
+            "bcc": 1,
+            "bkl": 2,
+            "df": 3,
+            "mel": 4,
+            "nv": 5
+        },
+        "off_diagonal_target": "held_out"
+    },
+    "model_repository": "facebook/dinov2-large",
+    "experiment_configs": [
+        {
+            "name": "no_aug",
+            "use_augmentation": false,
+            "num_augments": 5,
+            "num_train_epochs": 100,
+            "early_stopping_patience": 10
+        },
+        {
+            "name": "aug",
+            "use_augmentation": true,
+            "num_augments": 5,
+            "num_train_epochs": 100,
+            "early_stopping_patience": 10
+        }
+    ],
+    "training_args_base": {
+        "output_dir": "results\\run_20260716_174402_602624\\models",
+        "per_device_train_batch_size": 16,
+        "num_train_epochs": 1,
+        "max_steps": -1,
+        "learning_rate": 5e-05,
+        "lr_scheduler_type": "linear",
+        "lr_scheduler_kwargs": null,
+        "warmup_steps": 0,
+        "optim": "adamw_torch_fused",
+        "optim_args": null,
+        "weight_decay": 0.0,
+        "adam_beta1": 0.9,
+        "adam_beta2": 0.999,
+        "adam_epsilon": 1e-08,
+        "optim_target_modules": null,
+        "gradient_accumulation_steps": 1,
+        "average_tokens_across_devices": true,
+        "max_grad_norm": 1.0,
+        "label_smoothing_factor": 0.0,
+        "bf16": true,
+        "fp16": false,
+        "bf16_full_eval": false,
+        "fp16_full_eval": false,
+        "tf32": null,
+        "gradient_checkpointing": false,
+        "gradient_checkpointing_kwargs": null,
+        "torch_compile": false,
+        "torch_compile_backend": null,
+        "torch_compile_mode": null,
+        "use_liger_kernel": false,
+        "liger_kernel_config": null,
+        "use_cache": false,
+        "neftune_noise_alpha": null,
+        "torch_empty_cache_steps": null,
+        "auto_find_batch_size": false,
+        "logging_strategy": "steps",
+        "logging_steps": 50,
+        "logging_first_step": false,
+        "log_on_each_node": true,
+        "logging_nan_inf_filter": true,
+        "include_num_input_tokens_seen": "no",
+        "log_level": "passive",
+        "log_level_replica": "warning",
+        "disable_tqdm": false,
+        "report_to": [],
+        "run_name": null,
+        "project": "huggingface",
+        "trackio_space_id": null,
+        "trackio_bucket_id": null,
+        "trackio_static_space_id": null,
+        "eval_strategy": "epoch",
+        "eval_steps": null,
+        "eval_delay": 0,
+        "per_device_eval_batch_size": 16,
+        "prediction_loss_only": false,
+        "eval_on_start": false,
+        "eval_do_concat_batches": true,
+        "eval_use_gather_object": false,
+        "eval_accumulation_steps": null,
+        "include_for_metrics": [],
+        "batch_eval_metrics": false,
+        "save_only_model": false,
+        "save_strategy": "epoch",
+        "save_steps": 500,
+        "save_on_each_node": false,
+        "save_total_limit": 1,
+        "enable_jit_checkpoint": false,
+        "push_to_hub": false,
+        "hub_token": "<HUB_TOKEN>",
+        "hub_private_repo": null,
+        "hub_model_id": null,
+        "hub_strategy": "every_save",
+        "hub_always_push": false,
+        "hub_revision": null,
+        "load_best_model_at_end": true,
+        "metric_for_best_model": "f1",
+        "greater_is_better": true,
+        "ignore_data_skip": false,
+        "restore_callback_states_from_checkpoint": false,
+        "full_determinism": false,
+        "seed": 42,
+        "data_seed": null,
+        "use_cpu": false,
+        "accelerator_config": {
+            "split_batches": false,
+            "dispatch_batches": null,
+            "even_batches": true,
+            "use_seedable_sampler": true,
+            "non_blocking": false,
+            "gradient_accumulation_kwargs": null
+        },
+        "parallelism_config": null,
+        "dataloader_drop_last": false,
+        "dataloader_num_workers": 0,
+        "dataloader_pin_memory": true,
+        "dataloader_persistent_workers": false,
+        "dataloader_prefetch_factor": null,
+        "remove_unused_columns": false,
+        "label_names": null,
+        "train_sampling_strategy": "random",
+        "length_column_name": "length",
+        "ddp_find_unused_parameters": null,
+        "ddp_bucket_cap_mb": null,
+        "ddp_broadcast_buffers": null,
+        "ddp_static_graph": null,
+        "ddp_backend": null,
+        "ddp_timeout": 1800,
+        "fsdp": null,
+        "fsdp_config": null,
+        "deepspeed": null,
+        "debug": [],
+        "skip_memory_metrics": true,
+        "do_train": false,
+        "do_eval": true,
+        "do_predict": false,
+        "resume_from_checkpoint": null,
+        "warmup_ratio": null,
+        "logging_dir": null,
+        "local_rank": -1
+    },
+    "splits_info": {
+        "HAM10000": {
+            "train_full_size": 8885,
+            "test_size": 988,
+            "n_splits": 5,
+            "n_lesions_train_full": 6634,
+            "n_lesions_test": 738,
+            "class_names": [
+                "akiec",
+                "bcc",
+                "bkl",
+                "df",
+                "mel",
+                "nv"
+            ],
+            "fold_sizes": [
+                {
+                    "train": 7108,
+                    "val": 1777
+                },
+                {
+                    "train": 7108,
+                    "val": 1777
+                },
+                {
+                    "train": 7108,
+                    "val": 1777
+                },
+                {
+                    "train": 7108,
+                    "val": 1777
+                },
+                {
+                    "train": 7108,
+                    "val": 1777
+                }
+            ]
+        },
+        "BCN20000": {
+            "train_full_size": 14519,
+            "test_size": 1614,
+            "n_splits": 5,
+            "n_lesions_train_full": 4089,
+            "n_lesions_test": 454,
+            "class_names": [
+                "akiec",
+                "bcc",
+                "bkl",
+                "df",
+                "mel",
+                "nv"
+            ],
+            "fold_sizes": [
+                {
+                    "train": 11615,
+                    "val": 2904
+                },
+                {
+                    "train": 11615,
+                    "val": 2904
+                },
+                {
+                    "train": 11615,
+                    "val": 2904
+                },
+                {
+                    "train": 11615,
+                    "val": 2904
+                },
+                {
+                    "train": 11616,
+                    "val": 2903
+                }
+            ]
+        }
+    },
+    "env": {
+        "python": "3.11.15",
+        "platform": "Windows-10-10.0.26200-SP0",
+        "torch": "2.11.0+cu128",
+        "torchvision": "0.26.0+cu128",
+        "transformers": "5.13.1",
+        "grad-cam": "1.5.5",
+        "scikit-learn": "1.9.0",
+        "numpy": "2.4.4",
+        "cuda": "12.8",
+        "gpu": "NVIDIA GeForce RTX 5090"
+    }
+}

@@ -75,6 +75,7 @@ class ExperimentLogger:
 
     def __init__(self, base_path: str) -> None:
         self.base_path = Path(base_path)
+        self.current_dataset: Optional[str] = None
         # microsecond stamp -> unique by construction, so exist_ok=False only ever
         # fires on a genuine logic error (a reused logger), never an unlucky restart.
         self.timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S_%f")
@@ -303,8 +304,9 @@ class ExperimentLogger:
         plt.title(f"Class Distribution - {split_name}")
         plt.xticks(rotation=45, ha="right")
         plt.tight_layout()
-        self.data_dir.mkdir(parents=True, exist_ok=True)
-        plt.savefig(self.data_dir / f"class_distribution_{split_name}.png")
+        out = self.data_dir_for(self.current_dataset) if self.current_dataset else self.data_dir
+        safe = split_name.replace("/", "_").replace(" ", "_")
+        plt.savefig(out / f"class_distribution_{safe}.png")
         plt.close()
 
     def _plot_confusion_matrix(self, cm, class_names, path: Path) -> None:

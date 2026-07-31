@@ -1,0 +1,82 @@
+[
+    {
+        "fold": 1,
+        "val_metrics": {
+            "eval_loss": 1.3427724838256836,
+            "eval_precision": 0.5657020897866616,
+            "eval_recall": 0.4787103863124684,
+            "eval_f1": 0.5016500852058569,
+            "eval_specificity": 0.9198355021244037,
+            "eval_n_classes_averaged": 6,
+            "eval_runtime": 17.3305,
+            "eval_samples_per_second": 102.536,
+            "eval_steps_per_second": 6.463,
+            "epoch": 25.0
+        },
+        "checkpoint_dir": "results\\run_20260716_174402_602624\\models\\HAM10000\\no_aug\\fold_1\\model"
+    },
+    {
+        "fold": 2,
+        "val_metrics": {
+            "eval_loss": 2.102679967880249,
+            "eval_precision": 0.613490314350963,
+            "eval_recall": 0.5375663363135591,
+            "eval_f1": 0.5585806716572982,
+            "eval_specificity": 0.9289267063579841,
+            "eval_n_classes_averaged": 6,
+            "eval_runtime": 8.3415,
+            "eval_samples_per_second": 213.032,
+            "eval_steps_per_second": 13.427,
+            "epoch": 39.0
+        },
+        "checkpoint_dir": "results\\run_20260716_174402_602624\\models\\HAM10000\\no_aug\\fold_2\\model"
+    },
+    {
+        "fold": 3,
+        "val_metrics": {
+            "eval_loss": 2.146245241165161,
+            "eval_precision": 0.5655778347763212,
+            "eval_recall": 0.43594991484509865,
+            "eval_f1": 0.470663666181248,
+            "eval_specificity": 0.9157484117280213,
+            "eval_n_classes_averaged": 6,
+            "eval_runtime": 8.396,
+            "eval_samples_per_second": 211.647,
+            "eval_steps_per_second": 13.34,
+            "epoch": 41.0
+        },
+        "checkpoint_dir": "results\\run_20260716_174402_602624\\models\\HAM10000\\no_aug\\fold_3\\model"
+    },
+    {
+        "fold": 4,
+        "val_metrics": {
+            "eval_loss": 1.1572104692459106,
+            "eval_precision": 0.5978519608031281,
+            "eval_recall": 0.53372913219677,
+            "eval_f1": 0.5533295299916413,
+            "eval_specificity": 0.9317995028536922,
+            "eval_n_classes_averaged": 6,
+            "eval_runtime": 17.6502,
+            "eval_samples_per_second": 100.679,
+            "eval_steps_per_second": 6.346,
+            "epoch": 28.0
+        },
+        "checkpoint_dir": "results\\run_20260716_174402_602624\\models\\HAM10000\\no_aug\\fold_4\\model"
+    },
+    {
+        "fold": 5,
+        "val_metrics": {
+            "eval_loss": 1.277685523033142,
+            "eval_precision": 0.5802915516035245,
+            "eval_recall": 0.5704668665071444,
+            "eval_f1": 0.5707021608537679,
+            "eval_specificity": 0.9368849550688271,
+            "eval_n_classes_averaged": 6,
+            "eval_runtime": 8.4428,
+            "eval_samples_per_second": 210.475,
+            "eval_steps_per_second": 13.266,
+            "epoch": 28.0
+        },
+        "checkpoint_dir": "results\\run_20260716_174402_602624\\models\\HAM10000\\no_aug\\fold_5\\model"
+    }
+]

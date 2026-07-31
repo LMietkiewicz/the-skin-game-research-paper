@@ -1,0 +1,82 @@
+[
+    {
+        "fold": 1,
+        "val_metrics": {
+            "eval_loss": 1.7824771404266357,
+            "eval_precision": 0.4609971920958084,
+            "eval_recall": 0.4803977736877485,
+            "eval_f1": 0.46419854397437416,
+            "eval_specificity": 0.9149136334664489,
+            "eval_n_classes_averaged": 6,
+            "eval_runtime": 16.0581,
+            "eval_samples_per_second": 180.844,
+            "eval_steps_per_second": 11.334,
+            "epoch": 21.0
+        },
+        "checkpoint_dir": "results\\run_20260716_174402_602624\\models\\BCN20000\\no_aug\\fold_1\\model"
+    },
+    {
+        "fold": 2,
+        "val_metrics": {
+            "eval_loss": 2.578123092651367,
+            "eval_precision": 0.41740150873128606,
+            "eval_recall": 0.4212122242350132,
+            "eval_f1": 0.41644355292425833,
+            "eval_specificity": 0.9054397098117754,
+            "eval_n_classes_averaged": 6,
+            "eval_runtime": 16.0581,
+            "eval_samples_per_second": 180.844,
+            "eval_steps_per_second": 11.334,
+            "epoch": 34.0
+        },
+        "checkpoint_dir": "results\\run_20260716_174402_602624\\models\\BCN20000\\no_aug\\fold_2\\model"
+    },
+    {
+        "fold": 3,
+        "val_metrics": {
+            "eval_loss": 1.5336532592773438,
+            "eval_precision": 0.4287643653635638,
+            "eval_recall": 0.4297509949504374,
+            "eval_f1": 0.4279380002157391,
+            "eval_specificity": 0.9071690637327302,
+            "eval_n_classes_averaged": 6,
+            "eval_runtime": 16.0334,
+            "eval_samples_per_second": 181.122,
+            "eval_steps_per_second": 11.351,
+            "epoch": 19.0
+        },
+        "checkpoint_dir": "results\\run_20260716_174402_602624\\models\\BCN20000\\no_aug\\fold_3\\model"
+    },
+    {
+        "fold": 4,
+        "val_metrics": {
+            "eval_loss": 1.0543861389160156,
+            "eval_precision": 0.4423882967936989,
+            "eval_recall": 0.4386033806808533,
+            "eval_f1": 0.4391024517216399,
+            "eval_specificity": 0.9136310132931982,
+            "eval_n_classes_averaged": 6,
+            "eval_runtime": 16.0335,
+            "eval_samples_per_second": 181.121,
+            "eval_steps_per_second": 11.351,
+            "epoch": 15.0
+        },
+        "checkpoint_dir": "results\\run_20260716_174402_602624\\models\\BCN20000\\no_aug\\fold_4\\model"
+    },
+    {
+        "fold": 5,
+        "val_metrics": {
+            "eval_loss": 1.2106033563613892,
+            "eval_precision": 0.44190918489274117,
+            "eval_recall": 0.44399382022405165,
+            "eval_f1": 0.42996186554413174,
+            "eval_specificity": 0.9098389726738145,
+            "eval_n_classes_averaged": 6,
+            "eval_runtime": 16.062,
+            "eval_samples_per_second": 180.737,
+            "eval_steps_per_second": 11.331,
+            "epoch": 17.0
+        },
+        "checkpoint_dir": "results\\run_20260716_174402_602624\\models\\BCN20000\\no_aug\\fold_5\\model"
+    }
+]

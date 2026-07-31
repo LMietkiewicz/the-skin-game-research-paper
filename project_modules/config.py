@@ -27,7 +27,7 @@ N_SPLITS: int = 5                # StratifiedKFold folds over the non-test pool
 TEST_SIZE: float = 0.1           # stratified holdout fraction (create_test_split)
 RANDOM_STATE: int = 42           # shared → identical splits across configs (paired comparison)
 
-PATH_BASE = ...                  # REQUIRED: set to the dir containing /datasets.
+PATH_BASE = "data"         # REQUIRED: set to the dir containing /datasets.
 MODEL_REPOSITORY: str = "facebook/dinov2-large"
 
 # A device *descriptor* — creating this touches no GPU memory, so it's a safe

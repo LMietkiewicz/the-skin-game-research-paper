@@ -158,7 +158,7 @@ _DATASET_BUILDERS = {
         model_repository=MODEL_REPOSITORY, augment=augment,
     ),
     "BCN20000": lambda augment: BCN20000(
-        metadata_path=os.path.join(PATH_BASE, "BCN20000", "bcn20000_metadata_2026-06-14.csv"),
+        metadata_path=os.path.join(PATH_BASE, "BCN20000", "metadata.csv"),
         images_dir=os.path.join(PATH_BASE, "BCN20000"),   # images sit straight in this dir
         model_repository=MODEL_REPOSITORY, augment=augment,
     ),
