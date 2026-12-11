@@ -1,138 +1,82 @@
-# The title and the readme are to be changed
-# The Skin Game: AI Dermatology Model Evaluation Framework
+# The Skin Game
 
-This repository contains the implementation code for the paper "The Skin Game: Revolutionizing Standards for AI Dermatology Model Comparison". The framework provides a comprehensive approach to training and evaluating deep learning models for dermatological image classification, with a particular focus on methodology standardization and reproducibility.
+Code and run artifacts for the paper "The Skin Game: Redefining Standards for AI Dermatology Model Comparison".
 
-## Overview
+The experiment fine-tunes DINOv2-Large on two dermoscopic datasets, HAM10000 and BCN20000, harmonised to six
+shared classes (akiec, bcc, bkl, df, mel, nv), and scores every model on its own held-out data and on the other
+dataset's held-out data. All splits are lesion-grouped, the test holdout is carved before anything else, and
+results are reported over all five folds.
 
-The project implements a robust evaluation framework for skin disease classification using the DINOv2-Large vision transformer model. It includes:
+| Train → test | Macro-F1 (mean ± SD over 5 folds) |
+|---|---|
+| HAM10000 → HAM10000 | 0.534 ± 0.034 |
+| BCN20000 → BCN20000 | 0.432 ± 0.025 |
+| HAM10000 → BCN20000 | 0.228 ± 0.023 |
+| BCN20000 → HAM10000 | 0.288 ± 0.037 |
 
-- Standardized data preprocessing and augmentation pipelines
-- Cross-validation implementation with proper data splitting
-- Comprehensive performance metrics and visualization tools
-- Explainable AI functionality for model interpretation
-- Support for multiple benchmark datasets (HAM10000, DermNet, ISIC Atlas)
-
-## Requirements
-
-### Hardware Requirements
-- GPU with at least 16GB VRAM (tested on NVIDIA GeForce RTX 3090 24GB VRAM)
-- 32GB RAM recommended
-- Ubuntu 22.04.5 LTS or compatible OS (Windows / Mac)
-
-### Software Requirements
-```
-Python 3.9+
-PyTorch 2.0+
-torchvision
-transformers
-scikit-learn
-pandas
-numpy
-matplotlib
-seaborn
-opencv-python
-tqdm
-```
-
-## Project Structure
+## Repository
 
 ```
-├── Dinov2L_pipeline    # Folder containing the training, test, and evaluation pipeline
-│   ├── Dinov2L.py      # Main training and evaluation pipeline
-│   ├── dataloader.py   # Dataset classes and data loading utilities
-│   └── xAI.py          # Explainable AI visualization tools
-├── LICENSE.md          # Project license
-└── README.md           # This file
+run_experiment.py        entry point: splits, training, configuration selection, 2x2 test grid, Grad-CAM
+project_modules/         data loading, splitting, training, metrics, evaluation, XAI
+dataset_check.ipynb      data-integrity checks on both datasets
+xai_supplement/          corrected XAI run and the checks behind it (see below)
+results/run_20260716_174402_602624/   the run every number in the paper comes from
+requirements.txt
 ```
 
-## Dataset Preparation
+The run directory holds `config.json` (protocol, training arguments, split sizes, software and hardware
+versions, written before training starts), `data/{dataset}/splits.pt` (holdout and fold indices),
+per-fold metrics, the configuration selection, `test/grid.json` (the 2x2 grid), the confusion matrices,
+the original Grad-CAM figures in `xai/`, and the run log. Model weights are not stored in the repository.
 
-The framework supports three main datasets:
+## Setup
 
-1. HAM10000 (7 classes)
-2. DermNet (23 classes)
-3. ISIC Atlas (31 classes)
+Install `torch` and `torchvision` for your CUDA version first, then `pip install -r requirements.txt`.
+The exact versions used are recorded in the run's `config.json` (Python 3.11, torch 2.11, transformers 5.13,
+grad-cam 1.5.5). The run was made on one NVIDIA RTX 5090.
 
-Each dataset should be organized in the following structure:
+## Data
+
+The datasets are not redistributed. Download them and unpack into `data/`:
 
 ```
-PREPARED_DATA/
-├── HAM10000_verified/
-│   ├── HAM10000_metadata.csv
-│   └── HAM10000_images/
-├── Dermnet_verified/
-│   └── [class_folders]/
-└── ISicAtlas_verified/
-    └── [class_folders]/
+data/HAM10000/HAM10000_metadata.csv   + the .jpg images in the same folder
+data/BCN20000/metadata.csv            + the .jpg images in the same folder
 ```
 
-## Usage
+Classes outside the shared six (for example HAM10000's `vasc`) are dropped at load time.
 
-### Training a Model
+## Running
 
-```python
-from Dinov2L import train_model, TrainingArguments
-
-# Configure training arguments
-training_args = TrainingArguments(
-    output_dir="OUTPUT/dinov2L_experiment",
-    eval_strategy="epoch",
-    learning_rate=2e-5,
-    per_device_train_batch_size=32,
-    num_train_epochs=15,
-    # See code for additional parameters
-)
-
-# Train with cross-validation
-logger, cv_results, final_test_results, best_model = train_model(
-    model=model,
-    full_dataset=dataset,
-    labels=n_labels,
-    training_args=training_args,
-    use_cv=True,
-    n_splits=5
-)
+```
+python run_experiment.py
 ```
 
-### Generating Visualizations
+runs the whole study from the project root: splitting, training both configurations on every fold,
+selecting a configuration on validation data, scoring the 2x2 grid, and drawing the Grad-CAM figures.
+Outputs go to a new `results/run_<timestamp>/` directory.
 
-```python
-from xAI import XAIVisualizer
+## Warning: Grad-CAM in the pipeline
 
-# Initialize visualizer
-xai = XAIVisualizer(model, device='cuda')
+The pipeline's XAI step uses Grad-CAM only, scored with ROAD on class probability. On the models of this
+run that combination is unreliable, so the figures in `results/.../xai/` should not be read on their own:
 
-# Generate attention visualizations
-xai.analyze_predictions(
-    dataset=test_dataset,
-    class_names=class_names,
-    n_correct=10,
-    n_incorrect=10,
-    save_dir="visualization_output"
-)
-```
+- Many Grad-CAM maps are empty (42 of 120, almost all from the BCN20000-trained model), because the values at
+  the recommended layer are negative everywhere and the method's ReLU removes them.
+- ROAD on probability reads about 0 for any map when the model is very confident, good or bad.
 
-## Model Performance
+`xai_supplement/` contains the corrected run on the same 80 samples and checkpoints:
 
-The framework achieves the following macro-averaged F1-scores on the test sets:
+- `01_run.ipynb`: Grad-CAM next to two removal-based maps (leave-one-out and Shapley values over image
+  patches), all scored with ROAD on log-odds. Writes `figures/` and `attributions.json`.
+- `02_negative_activations.ipynb`: shows why the empty Grad-CAM maps are empty. Writes `raw_cam.json`.
+- `03_road.ipynb`: shows why ROAD is scored on log-odds. Reads `attributions.json`, so run `01` first.
 
-- HAM10000: 0.85
-- DermNet: 0.71
-- ISIC Atlas: 0.84
-
-## Features
-
-- **Robust Cross-Validation**: Implements 5-fold cross-validation with proper stratification
-- **Early Stopping**: Prevents overfitting with patience-based early stopping
-- **Mixed Precision Training**: Supports FP16 training for improved efficiency
-- **Comprehensive Logging**: Detailed training logs and performance metrics
-- **Attention Visualization**: Tools for understanding model decision-making
-- **Flexible Data Augmentation**: Configurable augmentation pipeline
+Every map explains the model's confidence in a class, not whether the prediction is correct. We recommend
+using more than one explanation method and checking what they report against each other.
 
 ## Citing
-
-If you use this code in your research, please cite our paper:
 
 ```bibtex
 @ARTICLE{Mietkiewicz2025-av,
@@ -141,39 +85,6 @@ If you use this code in your research, please cite our paper:
   author        = "Miętkiewicz, Łukasz and Ciechanowski, Leon and Jemielniak,
                    Dariusz",
   journal       = "arXiv [eess.IV]",
-  abstract      = "Deep Learning approaches in dermatological image
-                   classification have shown promising results, yet the field
-                   faces significant methodological challenges that impede
-                   proper evaluation. This paper presents a dual contribution:
-                   first, a systematic analysis of current methodological
-                   practices in skin disease classification research, revealing
-                   substantial inconsistencies in data preparation, augmentation
-                   strategies, and performance reporting; second, a
-                   comprehensive training and evaluation framework demonstrated
-                   through experiments with the DINOv2-Large vision transformer
-                   across three benchmark datasets (HAM10000, DermNet, ISIC
-                   Atlas). The analysis identifies concerning patterns,
-                   including pre-split data augmentation and validation-based
-                   reporting, potentially leading to overestimated metrics,
-                   while highlighting the lack of unified methodology standards.
-                   The experimental results demonstrate DINOv2's performance in
-                   skin disease classification, achieving macro-averaged
-                   F1-scores of 0.85 (HAM10000), 0.71 (DermNet), and 0.84 (ISIC
-                   Atlas). Attention map analysis reveals critical patterns in
-                   the model's decision-making, showing sophisticated feature
-                   recognition in typical presentations but significant
-                   vulnerabilities with atypical cases and composite images. Our
-                   findings highlight the need for standardized evaluation
-                   protocols and careful implementation strategies in clinical
-                   settings. We propose comprehensive methodological
-                   recommendations for model development, evaluation, and
-                   clinical deployment, emphasizing rigorous data preparation,
-                   systematic error analysis, and specialized protocols for
-                   different image types. To promote reproducibility, we provide
-                   our implementation code through GitHub. This work establishes
-                   a foundation for rigorous evaluation standards in
-                   dermatological image classification and provides insights for
-                   responsible AI implementation in clinical dermatology.",
   month         =  feb,
   year          =  2025,
   archivePrefix = "arXiv",
@@ -183,8 +94,4 @@ If you use this code in your research, please cite our paper:
 
 ## License
 
-This project is licensed under the CC BY-NC-SA 4.0: Creative Commons Attribution-Noncommercial-ShareAlike license - see the LICENSE file for details.
-
-## Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
+CC BY-NC-SA 4.0, see `LICENSE.md`.
